@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0a0a0b" />
+<meta name="description" content="برنامج التدريب الأسبوعي: دفع، سحب، أرجل." />
+<title>ستيل جيم | برنامج التدريب</title>
+<style>
+  :root{
+    --bg:#0a0a0b;
+    --card:#161618;
+    --card-2:#1e1e22;
+    --line:#2b2b31;
+    --txt:#f6f6f5;
+    --muted:#9d9da6;
+    --accent:#d9ff3c;
+    --accent-soft:rgba(217,255,60,.12);
+    --accent-line:rgba(217,255,60,.55);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;background:var(--bg)}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    letter-spacing:0;
+    -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  h1,h2,h3,p,ol,ul{margin:0;padding:0}
+  ol,ul{list-style:none}
+
+  .wrap{
+    max-width:520px;
+    margin:0 auto;
+    padding:calc(14px + env(safe-area-inset-top)) 18px calc(30px + env(safe-area-inset-bottom));
+    min-height:100vh;
+  }
+  .screen{animation:screenIn .22s ease-out both}
+  @keyframes screenIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .screen[hidden]{display:none}
+
+  /* ---------- brand ---------- */
+  .brand{display:flex;align-items:center;gap:12px}
+  .mark{
+    width:44px;height:44px;border-radius:14px;
+    background:var(--accent);color:#0a0a0b;
+    display:grid;place-items:center;flex:0 0 auto;
+  }
+  .mark svg{width:24px;height:24px}
+  .brand-txt b{display:block;font-size:17px;font-weight:800;line-height:1.3}
+  .brand-txt span{display:block;font-size:13px;color:var(--muted);line-height:1.4}
+
+  /* ---------- home ---------- */
+  .hello{margin-top:34px}
+  .eyebrow{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.2px}
+  .hello h1{font-size:32px;font-weight:800;line-height:1.25;margin-top:2px}
+  .hello .sub{color:var(--muted);font-size:15px;margin-top:8px;max-width:32ch}
+
+  .today-line{
+    display:flex;align-items:center;gap:8px;
+    margin-top:26px;font-size:14px;color:var(--muted);
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+  .dot.rest{background:var(--muted)}
+
+  .days{display:grid;gap:12px;margin-top:14px}
+  .day{
+    position:relative;
+    display:flex;align-items:center;gap:14px;
+    min-height:104px;
+    padding:18px 18px;
+    background:var(--card);
+    border:1.5px solid var(--line);
+    border-radius:var(--r);
+    transition:transform .12s ease,border-color .12s ease,background .12s ease;
+  }
+  .day:active{transform:scale(.985);background:var(--card-2)}
+  .day-num{
+    font-size:13px;font-weight:800;color:var(--muted);
+    width:26px;flex:0 0 auto;text-align:center;
+    padding-top:2px;
+  }
+  .day-main{flex:1 1 auto;min-width:0}
+  .day-row{display:flex;align-items:baseline;gap:8px}
+  .day-row h2{font-size:24px;font-weight:800;line-height:1.3}
+  .day-en{font-size:11px;font-weight:800;letter-spacing:1.4px;color:var(--muted)}
+  .day-mus{font-size:14px;color:var(--muted);margin-top:4px}
+  .day-when{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .chev{width:22px;height:22px;flex:0 0 auto;color:#5d5d66}
+
+  .day.is-today{
+    background:linear-gradient(180deg,rgba(217,255,60,.10),rgba(217,255,60,.03));
+    border-color:var(--accent-line);
+  }
+  .day.is-today .day-row h2{color:var(--accent)}
+  .badge{
+    position:absolute;top:-9px;inset-inline-start:16px;
+    background:var(--accent);color:#0a0a0b;
+    font-size:11px;font-weight:800;
+    padding:3px 10px;border-radius:999px;
+  }
+  .badge.next{background:var(--card-2);color:var(--accent);border:1px solid var(--accent-line)}
+
+  .foot{margin-top:26px;font-size:13px;color:#77777f;line-height:1.7;text-align:center}
+
+  /* ---------- nav bar ---------- */
+  .navbar{
+    display:flex;align-items:center;gap:10px;
+    margin:-2px 0 6px;
+    min-height:48px;
+  }
+  .back{
+    width:48px;height:48px;flex:0 0 auto;
+    display:grid;place-items:center;
+    border-radius:14px;
+    background:var(--card);
+    border:1.5px solid var(--line);
+  }
+  .back:active{background:var(--card-2)}
+  .back svg{width:22px;height:22px}
+  .navtitle{font-size:14px;font-weight:700;color:var(--muted)}
+
+  /* ---------- day screen ---------- */
+  .day-head{margin-top:10px}
+  .day-head h1{font-size:30px;font-weight:800;line-height:1.25}
+  .day-head p{font-size:14px;color:var(--muted);margin-top:6px}
+
+  .exlist{display:grid;gap:10px;margin-top:20px}
+  .ex{
+    display:flex;align-items:center;gap:14px;
+    min-height:88px;
+    padding:10px 12px 10px 14px;
+    background:var(--card);
+    border:1.5px solid var(--line);
+    border-radius:18px;
+    transition:transform .12s ease,background .12s ease;
+  }
+  .ex:active{transform:scale(.985);background:var(--card-2)}
+  .ex-thumb{
+    width:64px;height:64px;flex:0 0 auto;
+    border-radius:12px;object-fit:cover;background:#000;
+    border:1px solid var(--line);
+  }
+  .ex-main{flex:1 1 auto;min-width:0}
+  .ex-main h3{font-size:17px;font-weight:700;line-height:1.4}
+  .ex-meta{font-size:13px;color:var(--muted);margin-top:4px;display:flex;gap:8px;align-items:baseline;white-space:nowrap}
+  .ex-meta span+span:before{content:"·";margin-inline-end:8px;color:#5d5d66}
+  .ex-meta b{color:var(--accent);font-weight:800}
+  .ex-mus{font-size:12px;color:#75757e;margin-top:3px}
+
+  /* ---------- exercise screen ---------- */
+  .demo{
+    position:relative;
+    margin-top:8px;
+    aspect-ratio:3/2;
+    border-radius:20px;
+    overflow:hidden;
+    background:#000;
+    border:1.5px solid var(--line);
+  }
+  .demo .fr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .demo .f2{opacity:0;animation:rep 4.2s ease-in-out infinite}
+  @keyframes rep{
+    0%,42%{opacity:0}
+    50%,92%{opacity:1}
+    100%{opacity:0}
+  }
+  .demo-tag{
+    position:absolute;top:10px;inset-inline-start:10px;
+    display:flex;align-items:center;gap:6px;
+    background:rgba(10,10,11,.72);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    border:1px solid rgba(255,255,255,.10);
+    color:#fff;font-size:11px;font-weight:700;
+    padding:5px 9px;border-radius:999px;
+  }
+  .live{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:blink 1.6s ease-in-out infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+  .ex-head{margin-top:20px}
+  .ex-head h1{font-size:26px;font-weight:800;line-height:1.3}
+  .chip{
+    display:inline-block;margin-top:10px;
+    font-size:13px;font-weight:700;color:var(--accent);
+    background:var(--accent-soft);
+    border:1px solid var(--accent-line);
+    padding:5px 12px;border-radius:999px;
+  }
+
+  .stats{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    margin-top:18px;
+    background:var(--card);
+    border:1.5px solid var(--line);
+    border-radius:18px;
+    overflow:hidden;
+  }
+  .stat{padding:14px 8px;text-align:center;border-inline-start:1px solid var(--line)}
+  .stat:first-child{border-inline-start:0}
+  .stat b{display:block;font-size:20px;font-weight:800;line-height:1.2}
+  .stat span{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+
+  .sec{font-size:14px;font-weight:800;color:var(--muted);margin-top:26px;letter-spacing:.2px}
+  .steps{display:grid;gap:14px;margin-top:12px}
+  .steps li{display:flex;gap:12px;align-items:flex-start}
+  .num{
+    flex:0 0 auto;width:26px;height:26px;border-radius:50%;
+    background:var(--accent-soft);border:1px solid var(--accent-line);
+    color:var(--accent);font-size:13px;font-weight:800;
+    display:grid;place-items:center;margin-top:2px;
+  }
+  .steps p{font-size:15.5px;line-height:1.7;color:#e6e6e8}
+  .tip{
+    margin-top:22px;padding:14px 16px;
+    background:var(--card);border:1.5px solid var(--line);
+    border-radius:16px;font-size:13.5px;color:var(--muted);line-height:1.7;
+  }
+  .tip b{color:var(--txt)}
+  .done{
+    display:block;width:100%;margin-top:18px;
+    min-height:56px;border-radius:16px;
+    background:var(--card);border:1.5px solid var(--line);
+    font-size:16px;font-weight:800;color:var(--txt);
+  }
+  .done:active{background:var(--card-2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ HOME ============ -->
+  <section class="screen" id="screen-home">
+    <header class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/>
+        </svg>
+      </div>
+      <div class="brand-txt">
+        <b id="gymName">ستيل جيم</b>
+        <span>برنامج التدريب</span>
+      </div>
+    </header>
+
+    <div class="hello">
+      <p class="eyebrow">أهلاً بيك</p>
+      <h1 id="clientName">أحمد مصطفى</h1>
+      <p class="sub">ده برنامجك للأسبوع. اختار اليوم اللي بتتمرن فيه، وبعدها التمرين اللي عايز تعرف طريقة أدائه.</p>
+    </div>
+
+    <div class="today-line">
+      <span class="dot" id="todayDot"></span>
+      <span id="todayText"></span>
+    </div>
+
+    <div class="days" id="dayCards"></div>
+
+    <p class="foot">لو حسّيت بأي ألم في أي تمرين، وقف وكلّم الكابتن قبل ما تكمّل.</p>
+  </section>
+
+  <!-- ============ DAY ============ -->
+  <section class="screen" id="screen-day" hidden>
+    <div class="navbar">
+      <button class="back" id="backDay" aria-label="رجوع">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 6l6 6-6 6"/>
+        </svg>
+      </button>
+      <span class="navtitle">برنامج الأسبوع</span>
+    </div>
+
+    <div class="day-head">
+      <h1 id="dayTitle">يوم الدفع</h1>
+      <p id="dayMeta"></p>
+    </div>
+
+    <ul class="exlist" id="exList"></ul>
+  </section>
+
+  <!-- ============ EXERCISE ============ -->
+  <section class="screen" id="screen-ex" hidden>
+    <div class="navbar">
+      <button class="back" id="backEx" aria-label="رجوع">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 6l6 6-6 6"/>
+        </svg>
+      </button>
+      <span class="navtitle" id="exCrumb">التمرين</span>
+    </div>
+
+    <div class="demo">
+      <img class="fr f1" id="demo1" alt="" />
+      <img class="fr f2" id="demo2" alt="" />
+      <span class="demo-tag"><span class="live"></span> بيتكرر لوحده</span>
+    </div>
+
+    <div class="ex-head">
+      <h1 id="exName"></h1>
+      <span class="chip" id="exMuscle"></span>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="exSets">4</b><span>جولات</span></div>
+      <div class="stat"><b id="exReps">8-10</b><span>تكرارات</span></div>
+      <div class="stat"><b id="exRest">90 ث</b><span>راحة بين الجولات</span></div>
+    </div>
+
+    <h2 class="sec">طريقة الأداء</h2>
+    <ol class="steps" id="exSteps"></ol>
+
+    <p class="tip"><b>ملاحظة:</b> خلّي النزول أبطأ من الطلوع، ومتنزّلش الوزن بسرعة عشان تحافظ على العضلة تحت الحمل طول الحركة.</p>
+
+    <button class="done" id="doneBtn">خلّصت التمرين</button>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ====== الإعدادات: غيّر الاسمين من هنا ====== */
+  var GYM_NAME = "ستيل جيم";
+  var CLIENT_NAME = "أحمد مصطفى";
+
+  /* ====== الأيام ====== */
+  var DAYS = [
+    { key: "push", ar: "دفع",  en: "PUSH", muscles: "صدر · كتف · ترايسبس", weekday: 6, weekdayAr: "السبت" },
+    { key: "pull", ar: "سحب",  en: "PULL", muscles: "ظهر · لاتس · بايسبس", weekday: 1, weekdayAr: "الاتنين" },
+    { key: "legs", ar: "أرجل", en: "LEGS", muscles: "كواد · هامسترنج · سمانة", weekday: 3, weekdayAr: "الأربع" }
+  ];
+
+  /* ====== التمارين ====== */
+  var EXERCISES = {
+    push: [
+      {
+        slug: "bench", name: "بنش برس بار", muscle: "الصدر", sets: "4", reps: "8-10", rest: "90 ث",
+        steps: [
+          "ارقد على البنش وامسك البار بمسكة أعرض من كتفك شوية، وثبّت كتفك لتحت ومتفردش ضهرك.",
+          "شيل البار من الحامل وخليه فوق صدرك، وخد نفس.",
+          "نزّل البار بالراحة لحد ما يلمس نص صدرك، والكوع قريب من جسمك.",
+          "اطلع بالبار لفوق لحد ما دراعك يقرب يتفرد، من غير ما تقفل الكوع بعنف."
+        ]
+      },
+      {
+        slug: "shoulder", name: "كتف دمبل", muscle: "الكتف الأمامي", sets: "3", reps: "10-12", rest: "75 ث",
+        steps: [
+          "اقعد على كرسي بظهر، والدمبلات واقفة على فخادك.",
+          "ارفع الدمبلات لحد مستوى كتفك، ولف الكفوف لقدام.",
+          "اطلع بالدمبلات لفوق وانت بتزفير، لحد ما يقربوا من بعض فوق.",
+          "نزّلهم بالراحة لحد مستوى كتفك، وكرر."
+        ]
+      },
+      {
+        slug: "triceps", name: "ترايسبس حبل", muscle: "الترايسبس", sets: "3", reps: "12-15", rest: "60 ث",
+        steps: [
+          "امسك الحبل من البكرة العلوية، ووقف مستقيم والكفوف في وش بعض.",
+          "ثبّت العضد جنب جسمك، وخلي الحركة كلها من الكوع.",
+          "ادفع الحبل لتحت لحد ما دراعك يتفرد، وقف ثانية واقفش العضلة.",
+          "ارجع بالحبل لفوق بالراحة من غير ما ترفع كتفك."
+        ]
+      }
+    ],
+    pull: [
+      {
+        slug: "row", name: "سحب بار منحني", muscle: "منتصف الظهر", sets: "4", reps: "8-10", rest: "90 ث",
+        steps: [
+          "امسك البار بمسكة الكفوف لتحت، والمسافة بعرض كتفك.",
+          "اثني ركبك خفيف ولف من وسطك لحد ما ضهرك يبقى قريب من الأفقي، وراسك مرفوعة.",
+          "اسحب البار ناحية بطنك وانت بتزفير، والكوع جنب جسمك مش مفتوح.",
+          "اقفش عضلات الضهر فوق ثانية، وبعدها نزّل البار بالراحة."
+        ]
+      },
+      {
+        slug: "pulldown", name: "سحب علوي واسع", muscle: "اللاتس", sets: "4", reps: "10-12", rest: "75 ث",
+        steps: [
+          "اقعد على الجهاز وثبّت وسادة الرُكب على فخادك.",
+          "امسك البار بمسكة واسعة، والكفوف لقدام.",
+          "ارجع بجذعك لورا شوية واطلع صدرك، واسحب البار لحد أعلى صدرك.",
+          "اقفش الضهر ثانية، وارجع البار لفوق بالراحة لحد ما دراعك يتفرد."
+        ]
+      },
+      {
+        slug: "curl", name: "بايسبس بار", muscle: "البايسبس", sets: "3", reps: "10-12", rest: "60 ث",
+        steps: [
+          "وقف مستقيم وامسك البار بعرض كتفك، والكفوف لقدام.",
+          "ثبّت العضد جنب جسمك، واطلع بالبار بالكوع بس.",
+          "كمّل لحد ما البايسبس يتقفل والبار عند مستوى كتفك، واقفش ثانية.",
+          "نزّل البار بالراحة لحد ما دراعك يتفرد."
+        ]
+      }
+    ],
+    legs: [
+      {
+        slug: "squat", name: "سكوات بار", muscle: "الكواد", sets: "4", reps: "6-8", rest: "120 ث",
+        steps: [
+          "حط البار على كتافك جوه قفص السكوات، وامسكه بإيديك الاتنين.",
+          "خد خطوة لورا، ووقف بعرض كتفك والضهر مستقيم.",
+          "انزل بالراحة وانت مدفع وراك لورا، لحد ما فخدك يبقى موازي للأرض.",
+          "اطلع بالكعب وانت بتزفير لحد ما تقف مستقيم."
+        ]
+      },
+      {
+        slug: "rdl", name: "رفعة رومانية", muscle: "الهامسترنج", sets: "3", reps: "8-10", rest: "90 ث",
+        steps: [
+          "امسك البار بمسكة أعرض من كتفك، والبار قدامك.",
+          "اثني ركبك خفيف ومدّ وراك لورا، وخلي ضهرك مستقيم طول الوقت.",
+          "نزّل البار على طول رجلك لحد نص السمانة، وانت حاسس بشد في الهامسترنج.",
+          "اطلع بالوسط مش بالضهر، وكرر."
+        ]
+      },
+      {
+        slug: "legpress", name: "دفع أرجل", muscle: "الكواد", sets: "3", reps: "12-15", rest: "75 ث",
+        steps: [
+          "اقعد على الجهاز وحط رجلك على البلاتفورم بعرض كتفك.",
+          "افتح قفل الأمان واطلع البلاتفورم لفوق، من غير ما تقفل ركبتك.",
+          "انزل بالراحة لحد ما ركبتك تبقى 90 درجة.",
+          "ادفع بكعبك وانت بتزفير لحد ما ترجع لوضع البداية."
+        ]
+      }
+    ]
+  };
+
+  var DAY_TITLES = { push: "يوم الدفع", pull: "يوم السحب", legs: "يوم الأرجل" };
+  var CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var navCount = 0;
+  var currentRoute = { name: "home" };
+
+  function pad(n) { return n < 10 ? "0" + n : String(n); }
+
+  /* ---------- home ---------- */
+  function todayIndex() {
+    var d = new Date().getDay();
+    for (var i = 0; i < DAYS.length; i++) if (DAYS[i].weekday === d) return i;
+    return -1;
+  }
+  function nextIndex() {
+    var d = new Date().getDay();
+    for (var step = 1; step <= 7; step++) {
+      var day = (d + step) % 7;
+      for (var i = 0; i < DAYS.length; i++) if (DAYS[i].weekday === day) return i;
+    }
+    return 0;
+  }
+
+  function renderHome() {
+    $("gymName").textContent = GYM_NAME;
+    $("clientName").textContent = CLIENT_NAME;
+
+    var t = todayIndex();
+    var isRest = t === -1;
+    var hl = isRest ? nextIndex() : t;
+
+    $("todayDot").className = "dot" + (isRest ? " rest" : "");
+    $("todayText").textContent = isRest
+      ? "النهارده راحة. الجاي " + DAYS[hl].weekdayAr + " يوم " + DAYS[hl].ar + "."
+      : "النهارده " + DAYS[t].weekdayAr + "، يوم " + DAYS[t].ar + ".";
+
+    var html = "";
+    for (var i = 0; i < DAYS.length; i++) {
+      var d = DAYS[i];
+      var isToday = i === hl;
+      var badge = "";
+      if (isToday) {
+        badge = isRest
+          ? '<span class="badge next">الجاي</span>'
+          : '<span class="badge">النهارده</span>';
+      }
+      html +=
+        '<a class="day' + (isToday ? " is-today" : "") + '" href="#/' + d.key + '" data-nav>' +
+          badge +
+          '<span class="day-num">' + pad(i + 1) + '</span>' +
+          '<div class="day-main">' +
+            '<div class="day-row"><h2>' + d.ar + '</h2><span class="day-en">' + d.en + '</span></div>' +
+            '<div class="day-mus">' + d.muscles + '</div>' +
+            '<div class="day-when">' + d.weekdayAr + ' · ' + EXERCISES[d.key].length + ' تمارين</div>' +
+          '</div>' +
+          CHEV +
+        '</a>';
+    }
+    $("dayCards").innerHTML = html;
+  }
+
+  /* ---------- day ---------- */
+  function renderDay(key) {
+    var list = EXERCISES[key];
+    var d = DAYS.filter(function (x) { return x.key === key; })[0];
+    $("dayTitle").textContent = DAY_TITLES[key];
+    $("dayMeta").textContent = d.muscles + " · " + d.weekdayAr + " · " + list.length + " تمارين";
+
+    var html = "";
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i];
+      html +=
+        '<li><a class="ex" href="#/' + key + '/' + e.slug + '" data-nav>' +
+          '<img class="ex-thumb" src="img/' + e.slug + '-th.jpg" alt="" loading="lazy" width="64" height="64">' +
+          '<div class="ex-main">' +
+            '<h3>' + e.name + '</h3>' +
+            '<div class="ex-meta"><span><b>' + e.sets + '</b> جولات</span><span><b>' + e.reps + '</b> تكرار</span></div>' +
+            '<div class="ex-mus">' + e.muscle + '</div>' +
+          '</div>' +
+          CHEV +
+        '</a></li>';
+    }
+    $("exList").innerHTML = html;
+  }
+
+  /* ---------- exercise ---------- */
+  function renderExercise(dayKey, slug) {
+    var list = EXERCISES[dayKey] || [];
+    var e = list.filter(function (x) { return x.slug === slug; })[0];
+    if (!e) return false;
+
+    $("exCrumb").textContent = DAY_TITLES[dayKey];
+    $("exName").textContent = e.name;
+    $("exMuscle").textContent = "العضلة المستهدفة: " + e.muscle;
+    $("exSets").textContent = e.sets;
+    $("exReps").textContent = e.reps;
+    $("exRest").textContent = e.rest;
+
+    $("demo1").src = "img/" + slug + "-0.jpg";
+    $("demo2").src = "img/" + slug + "-1.jpg";
+    $("demo1").alt = e.name + " وضع البداية";
+    $("demo2").alt = e.name + " وضع النهاية";
+
+    var html = "";
+    for (var i = 0; i < e.steps.length; i++) {
+      html += '<li><span class="num">' + (i + 1) + '</span><p>' + e.steps[i] + '</p></li>';
+    }
+    $("exSteps").innerHTML = html;
+
+    var done = $("doneBtn");
+    done.textContent = "خلّصت التمرين";
+    done.onclick = function () {
+      done.textContent = "تمام، سجّلناه";
+      setTimeout(function () { go("#/" + dayKey); }, 550);
+    };
+    return true;
+  }
+
+  /* ---------- routing ---------- */
+  function parse(hash) {
+    var parts = (hash || "").replace(/^#\/?/, "").split("/").filter(Boolean);
+    if (parts.length === 0) return { name: "home" };
+    if (parts.length === 1) return { name: "day", day: parts[0] };
+    return { name: "ex", day: parts[0], slug: parts[1] };
+  }
+
+  function show(id) {
+    ["screen-home", "screen-day", "screen-ex"].forEach(function (s) {
+      $(s).hidden = s !== id;
+    });
+  }
+
+  function render() {
+    var r = parse(location.hash);
+    if (r.name === "day" && !EXERCISES[r.day]) r = { name: "home" };
+    if (r.name === "ex" && !renderExercise(r.day, r.slug)) r = { name: "day", day: r.day };
+
+    if (r.name === "home") { renderHome(); show("screen-home"); }
+    else if (r.name === "day") { renderDay(r.day); show("screen-day"); }
+    else { show("screen-ex"); }
+
+    currentRoute = r;
+    window.scrollTo(0, 0);
+  }
+
+  function go(hash) {
+    if (location.hash === hash) { render(); return; }
+    location.hash = hash;
+  }
+
+  function goBack() {
+    if (navCount > 0) { navCount--; history.back(); return; }
+    if (currentRoute.name === "ex") { go("#/" + currentRoute.day); return; }
+    go("#/");
+  }
+
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a[data-nav]") : null;
+    if (a) navCount++;
+  });
+
+  $("backDay").addEventListener("click", goBack);
+  $("backEx").addEventListener("click", goBack);
+  window.addEventListener("hashchange", render);
+  render();
+})();
+</script>
+</body>
+</html>
